@@ -1,131 +1,217 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Un pedacito de nuestra historia ❤️</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; overflow-x: hidden;
-      font-family: Georgia, 'Times New Roman', serif;
-      color: #fff4f7;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(255,125,165,.20), transparent 30%),
-        radial-gradient(circle at 85% 75%, rgba(190,105,150,.18), transparent 28%),
-        linear-gradient(145deg, #160d19, #321526 55%, #170e1b);
-    }
-    .hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-    .heart {
-      position: absolute; bottom: -40px; color: rgba(255,174,199,.55);
-      animation: floatUp linear infinite; font-size: 18px;
-    }
-    @keyframes floatUp {
-      from { transform: translateY(0) rotate(0deg); opacity: 0; }
-      15% { opacity: .8; }
-      to { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
-    }
-    main { position: relative; z-index: 1; width: min(940px, 92%); margin: auto; padding: 54px 0 40px; text-align: center; }
-    .eyebrow { color: #ffb6cc; letter-spacing: 4px; text-transform: uppercase; font: 11px Arial, sans-serif; }
-    h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: normal; margin: 14px 0 10px; }
-    .subtitle { color: #f3cbd7; font-size: 1.05rem; line-height: 1.7; max-width: 600px; margin: 0 auto 34px; }
-    .gallery {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px; max-width: 760px; margin: 0 auto;
-    }
-    .frame {
-      background: linear-gradient(145deg, #fff8fa, #f4dce5);
-      padding: 10px 10px 18px; border-radius: 8px;
-      box-shadow: 0 14px 35px rgba(0,0,0,.38), 0 0 0 1px rgba(255,255,255,.28);
-      transform: rotate(var(--tilt)); transition: transform .35s ease, box-shadow .35s ease;
-      cursor: pointer;
-    }
-    .frame:hover { transform: rotate(0deg) translateY(-5px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,.48); }
-    .frame img { display: block; width: 100%; height: 260px; object-fit: cover; border-radius: 3px; }
-    .caption { color: #6d3b50; padding-top: 12px; font-size: .98rem; }
-    .note {
-      margin: 42px auto 0; max-width: 650px; padding: 25px 24px;
-      border: 1px solid rgba(255,190,210,.38); border-radius: 18px;
-      background: rgba(255,255,255,.055); backdrop-filter: blur(5px);
-      line-height: 1.8; color: #f8dce5;
-    }
-    .note strong { display: block; color: #ffc0d2; font-size: 1.2rem; margin-bottom: 8px; font-weight: normal; }
-    .footer { margin-top: 26px; color: #cda8b7; font: 12px Arial, sans-serif; letter-spacing: 1px; }
-    .viewer {
-      display: none; position: fixed; inset: 0; z-index: 5; background: rgba(8,4,10,.92);
-      align-items: center; justify-content: center; padding: 20px;
-    }
-    .viewer.open { display: flex; }
-    .viewer img { max-width: min(92vw, 850px); max-height: 85vh; object-fit: contain; border: 8px solid #fff3f7; border-radius: 8px; }
-    .close { position: absolute; top: 18px; right: 24px; border: 0; background: transparent; color: white; font-size: 34px; cursor: pointer; }
-    @media (max-width: 600px) {
-      main { padding-top: 38px; }
-      .gallery { gap: 14px; }
-      .frame { padding: 7px 7px 13px; }
-      .frame img { height: 190px; }
-      .caption { font-size: .82rem; }
-      .subtitle { font-size: .95rem; }
-    }
-    @media (max-width: 380px) { .gallery { grid-template-columns: 1fr; max-width: 290px; } .frame img { height: 280px; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un pedacito de nuestra historia ❤️</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="hearts" id="hearts"></div>
-  <main>
-    <div class="eyebrow">Un recuerdo bonito</div>
+
+<section class="portada">
     <h1>Un pedacito de nuestra historia ❤️</h1>
-    <p class="subtitle">Hay momentos que merecen quedarse guardados con cariño.</p>
+    <p>
+        Hay personas que llegan a nuestra vida
+        y dejan recuerdos que siempre vamos
+        a guardar con mucho cariño.
+    </p>
 
-    <section class="gallery" aria-label="Galería de recuerdos">
-      <div class="frame" style="--tilt:-2deg" onclick="verFoto('foto1.jpg.jpeg')">
-        <img src="foto1.jpg" alt="Recuerdo 1">
-        <div class="caption">Un recuerdo especial ✨</div>
-      </div>
-      <div class="frame" style="--tilt:2deg" onclick="verFoto('foto2.jpg.jpeg')">
-        <img src="foto2.jpg" alt="Recuerdo 2">
-        <div class="caption">De esos momentos lindos 💗</div>
-      </div>
-      <div class="frame" style="--tilt:1.5deg" onclick="verFoto('foto3.jpg.jpeg')">
-        <img src="foto3.jpg" alt="Recuerdo 3">
-        <div class="caption">Una sonrisa para recordar 🌷</div>
-      </div>
-      <div class="frame" style="--tilt:-1.5deg" onclick="verFoto('foto4.jpg.jpeg')">
-        <img src="foto4.jpg" alt="Recuerdo 4">
-        <div class="caption">Siempre con cariño 🦋</div>
-      </div>
-    </section>
+    <button class="boton" onclick="iniciarHistoria()">
+        Comenzar a recordar ❤️
+    </button>
+</section>
 
-    <div class="note">
-      <strong>Gracias por los momentos compartidos</strong>
-      Esta pequeña página guarda algunos recuerdos que significan mucho para mí.
-      Te deseo cosas lindas y tranquilidad, siempre respetando tu espacio. ❤️
+<section id="historia">
+    <div class="contenido">
+        <h2>Donde todo comenzó ✨</h2>
+
+        <div class="tarjeta">
+            <p>
+                Todavía recuerdo aquella primera vez
+                que nos conocimos. Vos estabas ahí,
+                y de alguna manera comenzó una historia
+                que nunca imaginé que iba a significar tanto.
+            </p>
+
+            <p>
+                Después llegaron las conversaciones,
+                las risas, las ganas de conocernos
+                y esos pequeños momentos que hicieron
+                que poco a poco nos volviéramos importantes
+                el uno para el otro.
+            </p>
+        </div>
+
+        <div class="separador">♡ ♡ ♡</div>
+
+        <h2>Momentos que quedan 📸</h2>
+        <p>Algunas imágenes guardan mucho más que un simple momento.</p>
+
+        <div class="galeria">
+            <div class="foto">
+                <img src="foto1.jpg" alt="Nuestro recuerdo 1">
+                <p>Un recuerdo especial ❤️</p>
+            </div>
+
+            <div class="foto">
+                <img src="foto2.jpg" alt="Nuestro recuerdo 2">
+                <p>De esos momentos que quedan.</p>
+            </div>
+
+            <div class="foto">
+                <img src="foto3.jpg" alt="Nuestro recuerdo 3">
+                <p>Una parte de nuestra historia.</p>
+            </div>
+
+            <div class="foto">
+                <img src="foto4.jpg" alt="Nuestro recuerdo 4">
+                <p>Un recuerdo para siempre.</p>
+            </div>
+        </div>
     </div>
-    <div class="footer">HECHO CON CARIÑO · UNA PEQUEÑA GALERÍA PRIVADA</div>
-  </main>
+</section>
 
-  <div class="viewer" id="viewer" onclick="cerrarFoto()">
-    <button class="close" aria-label="Cerrar" onclick="cerrarFoto()">×</button>
-    <img id="fotoGrande" src="" alt="Foto ampliada">
-  </div>
-  <script>
-    function verFoto(src) {
-      document.getElementById('fotoGrande').src = src;
-      document.getElementById('viewer').classList.add('open');
-    }
-    function cerrarFoto() {
-      document.getElementById('viewer').classList.remove('open');
-    }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarFoto(); });
-    const hearts = document.getElementById('hearts');
-    for (let i = 0; i < 22; i++) {
-      const h = document.createElement('span');
-      h.className = 'heart'; h.textContent = '♥';
-      h.style.left = Math.random() * 100 + '%';
-      h.style.animationDuration = (9 + Math.random() * 9) + 's';
-      h.style.animationDelay = (-Math.random() * 15) + 's';
-      h.style.fontSize = (12 + Math.random() * 17) + 'px';
-      hearts.appendChild(h);
-    }
-  </script>
+<section>
+    <div class="contenido">
+        <h2>Esos pequeños detalles 🌷</h2>
+
+        <div class="tarjeta">
+            <p>
+                Si hay algo que voy a recordar
+                son esas pequeñas cosas que te hacían ser vos.
+            </p>
+
+            <p>
+                Tus canciones, tus locuras,
+                tu manera de cantar, nuestras charlas
+                y esas cosas que quizás parecían simples,
+                pero que para mí tenían un significado enorme.
+            </p>
+
+            <p>
+                A veces no hace falta que pase algo extraordinario
+                para que un momento se vuelva inolvidable.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="contenido">
+        <h2>Lo que vivimos 🥹</h2>
+
+        <div class="tarjeta">
+            <p>
+                Nuestra primera salida, nuestro primer beso,
+                las conversaciones que parecían no terminar
+                y todos esos momentos en los que simplemente
+                éramos nosotros.
+            </p>
+
+            <p>
+                También recuerdo cuando hablábamos
+                de nuestro futuro, de las cosas que queríamos
+                vivir y de todos esos sueños que compartíamos.
+            </p>
+
+            <p>
+                Son recuerdos que forman parte de mí
+                y que voy a guardar con mucho cariño.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="contenido">
+        <h2>Unas palabras para vos 💌</h2>
+
+        <p>Hay algo que quería dejar escrito en esta pequeña página.</p>
+
+        <button class="boton" onclick="mostrarMensaje()">
+            Abrir mensaje ❤️
+        </button>
+
+        <div id="mensaje" class="tarjeta carta">
+            <h2 class="centrado">Para vos, Milu ❤️</h2>
+
+            <p>
+                Hay recuerdos que, aunque pase el tiempo,
+                siempre van a tener un lugar especial en nosotros.
+            </p>
+
+            <p>
+                Todavía recuerdo aquella primera vez que nos conocimos,
+                cuando de alguna manera empezó una historia que nunca
+                imaginé que iba a significar tanto para mí.
+            </p>
+
+            <p>
+                Recuerdo nuestras conversaciones, las risas,
+                las canciones, tus locuras y esos pequeños detalles
+                que quizás para otras personas no significaban
+                demasiado, pero que para mí eran enormes.
+            </p>
+
+            <p>
+                Me quedo con el recuerdo de nuestra primera salida,
+                nuestro primer beso y todos esos momentos en los
+                que simplemente éramos nosotros.
+            </p>
+
+            <p>
+                También recuerdo cuando hablábamos de nuestro futuro,
+                de las cosas que queríamos vivir y de todos esos
+                sueños que compartíamos.
+            </p>
+
+            <p>
+                No sé qué nos tendrá preparado la vida,
+                pero sí sé que lo que vivimos fue importante para mí.
+            </p>
+
+            <p>
+                No hice esta página para pedirte nada,
+                sino para guardar con cariño una parte de mi historia.
+            </p>
+
+            <p>
+                Gracias por haber sido parte de tantos momentos lindos.
+                Siempre voy a desearte cosas buenas, incluso si
+                nuestros caminos siguen por separado.
+            </p>
+
+            <p class="despedida">Con mucho cariño ❤️</p>
+        </div>
+    </div>
+</section>
+
+<section class="final">
+    <h2>Y así queda guardado... ❤️</h2>
+
+    <p>
+        Algunas historias cambian de rumbo,
+        pero eso no significa que sus recuerdos
+        dejen de ser importantes.
+    </p>
+
+    <p class="destacado">
+        Gracias por formar parte de esta historia.
+    </p>
+
+    <div class="separador">♡</div>
+
+    <p class="pequeno">Un recuerdo hecho con cariño.</p>
+</section>
+
+<footer>Hecho con cariño ❤️</footer>
+
+<audio id="miCancion" preload="auto" loop>
+    <source src="cancion.m4a" type="audio/mp4">
+</audio>
+
+<script src="script.js"></script>
 </body>
 </html>
